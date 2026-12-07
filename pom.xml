@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.lucee</groupId>
   <artifactId>log4j-api</artifactId>
-  <version>2.20.0</version>
+  <version>2.26.1</version>
   <name>log4j-api</name>
   <packaging>bundle</packaging>
 
@@ -11,16 +11,19 @@
 
   <!-- same license as the original jar -->
   <licenses>
-<license>
+
+    <license>
       <name>Apache License, Version 2.0</name>
       <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
       <distribution>repo</distribution>
       <comments>A business-friendly OSS license</comments>
     </license>
+
   </licenses>
 
   <developers>
-<developer>
+
+    <developer>
       <id>micstriit</id>
       <name>Michael Offner</name>
       <email>michael@lucee.org</email>
@@ -32,26 +35,25 @@
       </roles>
       <timezone>+1</timezone>
     </developer>
+
   </developers>
 
   <build>
     <plugins>
-      <plugin>
-      <groupId>org.sonatype.plugins</groupId>
-      <artifactId>nexus-staging-maven-plugin</artifactId>
-      <version>1.6.3</version>
+    <plugin>
+      <groupId>org.sonatype.central</groupId>
+      <artifactId>central-publishing-maven-plugin</artifactId>
+      <version>0.8.0</version>
       <extensions>true</extensions>
       <configuration>
-        <serverId>ossrh</serverId>
-        <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-        <autoReleaseAfterClose>true</autoReleaseAfterClose>
+        <publishingServerId>ossrh</publishingServerId>
+        <autoPublish>true</autoPublish>
       </configuration>
     </plugin>
-
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-gpg-plugin</artifactId>
-      <version>1.5</version>
+      <version>3.0.1</version>
       <executions>
         <execution>
           <id>sign-artifacts</id>
@@ -91,12 +93,11 @@
                  <artifactItem>
                    <groupId>org.apache.logging.log4j</groupId>
                     <artifactId>log4j-api</artifactId>
-                    <version>2.20.0</version>
-                    <!-- <classifier></classifier> -->
+                    <version>2.26.1</version>
                    <type>jar</type>
                    <overWrite>false</overWrite>
                    <outputDirectory>${project.build.directory}/classes</outputDirectory>
-                   <includes>**/*.*</includes> 
+                   <includes>**/*.*</includes>
                  </artifactItem>
                </artifactItems>
                <overWriteReleases>true</overWriteReleases>
@@ -116,35 +117,17 @@
             <Bundle-Name>org.lucee.log4j-api</Bundle-Name>
             <Bundle-SymbolicName>org.lucee.log4j-api</Bundle-SymbolicName>
             <Bundle-Description>OSGI version of jar ${project.name}</Bundle-Description>
+            <Include-Resource>
+                {maven-resources},
+                @${project.build.directory}/classes
+            </Include-Resource>
+            <!-- <_include>-${project.build.directory}/classes/META-INF/MANIFEST.MF</_include> -->
             <Export-Package>*,META-INF.services.*</Export-Package>
             <!-- <Require-Bundle></Require-Bundle> -->
             <!-- <Require-Bundle-Fragment></Require-Bundle-Fragment> -->
-            <Import-Package>!org.apache.logging.log4j.util.internal,!org.osgi.framework.wiring,*</Import-Package>
-            <DynamicImport-Package>org.apache.logging.log4j.util.internal,org.osgi.framework.wiring</DynamicImport-Package>
+            <Import-Package>!org.apache.logging.log4j.util.internal,!org.osgi.framework.wiring,!org.jspecify.annotations,*</Import-Package>
+            <DynamicImport-Package>org.apache.logging.log4j.util.internal,org.osgi.framework.wiring,org.jspecify.annotations</DynamicImport-Package>
             <!-- <Fragment-Host></Fragment-Host> -->
-            <Specification-Vendor>The Apache Software Foundation</Specification-Vendor>
-						<Bundle-DocURL>https&#x3a;&#x2f;&#x2f;www.apache.org&#x2f;</Bundle-DocURL>
-						<Require-Capability>osgi.ee&#x3b;filter&#x3a;&#x3d;&#x22;&#x28;&#x26;&#x28;osgi.ee&#x3d;JavaSE&#x29;&#x28;version&#x3d;1.8&#x29;&#x29;&#x22;</Require-Capability>
-						<Manifest-Version>1.0</Manifest-Version>
-						<Build-Jdk-Spec>1.8</Build-Jdk-Spec>
-						<Multi-Release>true</Multi-Release>
-						<Implementation-Vendor-Id>org.apache</Implementation-Vendor-Id>
-						<Implementation-Vendor>The Apache Software Foundation</Implementation-Vendor>
-						<Tool>Bnd-6.3.1.202206071316</Tool>
-						<Bundle-Description>The Apache Log4j API</Bundle-Description>
-						<Specification-Title>Apache Log4j API</Specification-Title>
-						<Implementation-Version>2.20.0</Implementation-Version>
-						<Created-By>Apache Maven Bundle Plugin 5.1.8</Created-By>
-						<Bundle-Vendor>The Apache Software Foundation</Bundle-Vendor>
-						<Bundle-Activator>org.apache.logging.log4j.util.Activator</Bundle-Activator>
-						<Bundle-License>https&#x3a;&#x2f;&#x2f;www.apache.org&#x2f;licenses&#x2f;LICENSE-2.0.txt</Bundle-License>
-						<X-Compile-Source-JDK>1.8</X-Compile-Source-JDK>
-						<Specification-Version>2.20</Specification-Version>
-						<X-Compile-Target-JDK>1.8</X-Compile-Target-JDK>
-						<Implementation-Title>Apache Log4j API</Implementation-Title>
-            <!-- Embed Dependency -->
-            <!-- <_noee></_noee> -->
-            <!-- <Include-Resource>@${project.build.outputDirectory}</Include-Resource> -->
           </instructions>
         </configuration>
         <extensions>true</extensions>
@@ -153,6 +136,7 @@
 
     </plugins>
   </build>
+  
 
 
   <scm>
@@ -161,16 +145,4 @@
     <developerConnection>scm:git:git@github.com:lucee/osgi-bundle-log4j-api.git</developerConnection>
     <tag>log4j-api OSGi library</tag>
   </scm>
-
-  <distributionManagement>
-    <repository>
-    <id>ossrh</id>
-    <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-  </repository>
-    <snapshotRepository>
-      <id>ossrh</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
-  </distributionManagement>
-
 </project>
